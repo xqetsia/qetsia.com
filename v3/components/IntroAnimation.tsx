@@ -6,7 +6,7 @@ import { motion, useReducedMotion } from "framer-motion"
 // Tune the sequence here. Header.tsx imports CORNER_SIZE / CORNER_MARGIN so
 // its logo lines up exactly with where the intro logo docks.
 export const CENTER_SIZE = 220 // px, logo height while centered
-export const CORNER_SIZE = 56 // px, logo height at the end of the dock — kept clearly larger than the nav text
+export const CORNER_SIZE = 80 // px, logo height at the end of the dock — kept clearly larger than the nav text
 export const CORNER_MARGIN = 28 // px, offset from the top-left corner when docked
 
 const HOLD_MS = 350 // black screen before the logo starts drawing in

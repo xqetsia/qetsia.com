@@ -1,8 +1,10 @@
 "use client"
 
+import { useState } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { motion } from "framer-motion"
+import { motion, AnimatePresence } from "framer-motion"
+import { Menu, X } from "lucide-react"
 import { useIntroState, CORNER_SIZE, CORNER_MARGIN } from "./IntroAnimation"
 
 const navLinks = [
@@ -15,6 +17,7 @@ const navLinks = [
 export default function Header() {
   const { phase, skip, dockMs } = useIntroState()
   const pathname = usePathname()
+  const [menuOpen, setMenuOpen] = useState(false)
 
   // Repeat visit / reduced motion: show the header immediately, no animation.
   const instant = skip === true
@@ -33,7 +36,12 @@ export default function Header() {
         animate={{ opacity: visible ? 1 : 0 }}
         transition={{ duration, ease: "easeInOut" }}
       >
-        <Link href="/" aria-label="Qetsia Nkulu — home" className="block w-full h-full">
+        <Link
+          href="/"
+          aria-label="Qetsia Nkulu — home"
+          className="block w-full h-full"
+          onClick={() => setMenuOpen(false)}
+        >
           <img
             src="/logo/qn-logo-black.svg"
             alt="Qetsia Nkulu"
@@ -44,6 +52,7 @@ export default function Header() {
         </Link>
       </motion.div>
 
+      {/* Desktop nav */}
       <motion.nav
         aria-label="Primary"
         className="fixed z-40 hidden sm:flex items-center gap-8 pointer-events-auto"
@@ -67,6 +76,50 @@ export default function Header() {
           )
         })}
       </motion.nav>
+
+      {/* Mobile hamburger toggle */}
+      <motion.button
+        type="button"
+        aria-label={menuOpen ? "Close menu" : "Open menu"}
+        aria-expanded={menuOpen}
+        className="fixed z-50 sm:hidden flex items-center justify-center pointer-events-auto text-white"
+        style={{ top: CORNER_MARGIN, right: CORNER_MARGIN, height: CORNER_SIZE * 0.5, width: CORNER_SIZE * 0.5 }}
+        initial={instant ? false : { opacity: 0 }}
+        animate={{ opacity: visible ? 1 : 0 }}
+        transition={{ duration, ease: "easeInOut" }}
+        onClick={() => setMenuOpen((open) => !open)}
+      >
+        {menuOpen ? <X size={28} /> : <Menu size={28} />}
+      </motion.button>
+
+      {/* Mobile menu overlay */}
+      <AnimatePresence>
+        {menuOpen && (
+          <motion.div
+            className="fixed inset-0 z-40 sm:hidden bg-black/95 flex flex-col items-center justify-center gap-10 pointer-events-auto"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.25, ease: "easeInOut" }}
+          >
+            {navLinks.map((link) => {
+              const active = pathname === link.href
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMenuOpen(false)}
+                  className={`text-2xl tracking-wide ${
+                    active ? "text-[#ffd90d]" : "text-white/90 hover:text-[#ffd90d]"
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              )
+            })}
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   )
 }
