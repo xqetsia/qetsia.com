@@ -1,21 +1,36 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { createContext, useContext, useEffect, useState } from "react"
 import { motion, useReducedMotion } from "framer-motion"
 
-// Tune the sequence here.
-const CENTER_SIZE = 220 // px, logo height while centered
-const CORNER_SIZE = 40 // px, logo height at the end of the dock
-const CORNER_MARGIN = 28 // px, offset from the top-left corner when docked
+// Tune the sequence here. Header.tsx imports CORNER_SIZE / CORNER_MARGIN so
+// its logo lines up exactly with where the intro logo docks.
+export const CENTER_SIZE = 220 // px, logo height while centered
+export const CORNER_SIZE = 40 // px, logo height at the end of the dock
+export const CORNER_MARGIN = 28 // px, offset from the top-left corner when docked
 
 const HOLD_MS = 350 // black screen before the logo starts drawing in
 const REVEAL_MS = 1100 // logo "draw in" wipe duration
 const SETTLE_MS = 550 // pause once the logo is fully drawn, centered
-const DOCK_MS = 850 // shrink toward the corner + fade, revealing the page
+const DOCK_MS = 850 // shrink toward the corner + fade, revealing the page/header
 
 const STORAGE_KEY = "qn-intro-seen"
 
 type Phase = "hold" | "reveal" | "settle" | "dock" | "done"
+
+type IntroState = {
+  phase: Phase
+  /** true = intro already shown this session (or reduced motion); header etc. should render instantly */
+  skip: boolean | null
+  dockMs: number
+}
+
+const IntroContext = createContext<IntroState>({ phase: "done", skip: true, dockMs: DOCK_MS })
+
+/** Lets other components (e.g. Header) sync their entrance with the intro's dock phase. */
+export function useIntroState() {
+  return useContext(IntroContext)
+}
 
 export default function IntroAnimation({ children }: { children: React.ReactNode }) {
   const prefersReducedMotion = useReducedMotion()
@@ -68,26 +83,18 @@ export default function IntroAnimation({ children }: { children: React.ReactNode
     }
   }, [skip])
 
-  // Avoid a flash of the overlay before we've checked sessionStorage.
-  if (skip === null) {
-    return <div className="invisible">{children}</div>
-  }
-
-  if (skip) {
-    return <>{children}</>
-  }
-
   const centerX = viewport.w / 2
   const centerY = viewport.h / 2
   const cornerX = CORNER_MARGIN + CORNER_SIZE / 2
   const cornerY = CORNER_MARGIN + CORNER_SIZE / 2
   const scaleTarget = CORNER_SIZE / CENTER_SIZE
   const isDocking = phase === "dock"
-  const showOverlay = phase !== "done"
+  const showOverlay = skip === false && phase !== "done"
 
   return (
-    <>
-      {children}
+    <IntroContext.Provider value={{ phase, skip, dockMs: DOCK_MS }}>
+      {/* Avoid a flash of unstyled content before we've checked sessionStorage. */}
+      <div className={skip === null ? "invisible" : undefined}>{children}</div>
 
       {showOverlay && (
         <motion.div
@@ -137,6 +144,6 @@ export default function IntroAnimation({ children }: { children: React.ReactNode
           </motion.div>
         </motion.div>
       )}
-    </>
+    </IntroContext.Provider>
   )
 }

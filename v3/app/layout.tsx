@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import './globals.css'
 import IntroAnimation from '@/components/IntroAnimation'
+import Header from '@/components/header'
 
 export const metadata: Metadata = {
   title: 'Qetsia Nkulu',
@@ -61,7 +62,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        <IntroAnimation>{children}</IntroAnimation>
+        <IntroAnimation>
+          <Header />
+          {children}
+        </IntroAnimation>
       </body>
     </html>
   )
