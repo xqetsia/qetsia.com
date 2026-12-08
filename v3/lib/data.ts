@@ -6,6 +6,7 @@ export const site = {
   tagline: "Software Engineer | Traveler | Music Aficionado",
   intro:
     "UCLA grad and engineer-product thinker. I bring a strong product mindset to software engineering and build systems that are both functional and built to last.",
+  current: "Currently pursuing a MS in Computer Science at Georgia Tech.",
   outside: "Outside of tech, I enjoy traveling, taking pictures, and chasing my next musical high.",
   links: {
     github: "https://github.com/xqetsia",
