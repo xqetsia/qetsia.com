@@ -57,7 +57,8 @@ export default function NowPlayingCard() {
           </>
         ) : (
           <>
-            <p className="text-sm font-medium group-hover:text-accent">Top tracks ↗</p>
+            <p className="text-sm font-medium">Not playing</p>
+            <p className="text-xs text-muted group-hover:text-accent">Top tracks ↗</p>
           </>
         )}
       </div>
