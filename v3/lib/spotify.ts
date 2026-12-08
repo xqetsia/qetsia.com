@@ -74,14 +74,14 @@ export async function getNowPlaying(): Promise<NowPlaying> {
   return { isPlaying: true, ...toTrack(data.item) }
 }
 
-// short_term = roughly the last four weeks.
+// medium_term = roughly the last six months.
 export async function getTopTracks(limit = 20): Promise<Track[]> {
-  const data = await spotifyGet(`/me/top/tracks?time_range=short_term&limit=${limit}`, 3600)
+  const data = await spotifyGet(`/me/top/tracks?time_range=medium_term&limit=${limit}`, 3600)
   return (data?.items ?? []).map(toTrack)
 }
 
 export async function getTopArtists(limit = 10): Promise<Artist[]> {
-  const data = await spotifyGet(`/me/top/artists?time_range=short_term&limit=${limit}`, 3600)
+  const data = await spotifyGet(`/me/top/artists?time_range=medium_term&limit=${limit}`, 3600)
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   return (data?.items ?? []).map((a: any) => ({
     name: a.name,

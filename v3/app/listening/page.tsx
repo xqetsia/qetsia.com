@@ -16,7 +16,7 @@ export default async function ListeningPage() {
       <div className="flex flex-col gap-8 border-b border-line pb-8 md:flex-row md:items-end md:justify-between">
         <div>
           <h1 className="font-serif text-3xl">Listening</h1>
-          <p className="mt-2 text-sm text-muted">What I&apos;ve had on repeat over the last four weeks.</p>
+          <p className="mt-2 text-sm text-muted">What I&apos;ve had on repeat over the last six months.</p>
         </div>
         {tracks.length > 0 && (
           <dl className="flex divide-x divide-line">
@@ -45,7 +45,7 @@ export default async function ListeningPage() {
         <>
           <section className="mt-12">
             <h2 className="text-lg font-semibold">
-              Top artists <span className="ml-1 text-xs font-normal text-muted">last four weeks</span>
+              Top artists <span className="ml-1 text-xs font-normal text-muted">last six months</span>
             </h2>
             <ol className="mt-6 grid grid-cols-3 gap-x-4 gap-y-6 sm:grid-cols-5">
               {artists.map((a, i) => (
@@ -67,7 +67,7 @@ export default async function ListeningPage() {
 
           <section className="mt-14">
             <h2 className="text-lg font-semibold">
-              Top tracks <span className="ml-1 text-xs font-normal text-muted">last four weeks</span>
+              Top tracks <span className="ml-1 text-xs font-normal text-muted">last six months</span>
             </h2>
             <table className="mt-4 w-full text-sm">
               <thead>
