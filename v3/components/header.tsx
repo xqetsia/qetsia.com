@@ -9,9 +9,9 @@ import { useIntroState, LOGO_ID } from "./IntroAnimation"
 
 const navLinks = [
   { label: "home", href: "/" },
-  { label: "writing", href: "/writing" },
   { label: "photography", href: "/photography" },
   { label: "listening", href: "/listening" },
+  { label: "writing", href: "/writing" },
 ]
 
 export default function Header() {
