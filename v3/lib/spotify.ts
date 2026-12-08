@@ -37,8 +37,9 @@ async function getAccessToken(): Promise<string | null> {
     headers: { Authorization: `Basic ${basic}`, "Content-Type": "application/x-www-form-urlencoded" },
     body: new URLSearchParams({ grant_type: "refresh_token", refresh_token: process.env.SPOTIFY_REFRESH_TOKEN! }),
     cache: "no-store",
-  })
-  if (!res.ok) return null
+    signal: AbortSignal.timeout(8000),
+  }).catch(() => null)
+  if (!res?.ok) return null
   const data = await res.json()
   return data.access_token ?? null
 }
@@ -49,8 +50,9 @@ async function spotifyGet(path: string, revalidate: number | false) {
   const res = await fetch(`${API}${path}`, {
     headers: { Authorization: `Bearer ${token}` },
     ...(revalidate === false ? { cache: "no-store" as const } : { next: { revalidate } }),
-  })
-  if (res.status === 204 || !res.ok) return null
+    signal: AbortSignal.timeout(8000),
+  }).catch(() => null)
+  if (!res || res.status === 204 || !res.ok) return null
   return res.json()
 }
 

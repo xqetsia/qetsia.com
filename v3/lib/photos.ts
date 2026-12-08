@@ -48,6 +48,7 @@ export async function getPhotos(): Promise<Photo[]> {
       }),
       // Live site: refresh hourly. Local dev: always fetch fresh so new uploads show on reload.
       next: { revalidate: process.env.NODE_ENV === "development" ? 0 : 3600 },
+      signal: AbortSignal.timeout(8000),
     })
     if (!res.ok) return []
     const data = await res.json()
