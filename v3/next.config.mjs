@@ -8,8 +8,9 @@ function lastUpdated() {
     iso = execSync("git log -1 --format=%cs -- .", { encoding: "utf8" }).trim()
   } catch {}
   if (!iso) iso = new Date().toISOString().slice(0, 10)
-  const [y, m, d] = iso.split("-")
-  return `${m}/${d}/${y}`
+  const [y, m] = iso.split("-")
+  const month = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][Number(m) - 1]
+  return `${month} ${y}`
 }
 
 /** @type {import('next').NextConfig} */

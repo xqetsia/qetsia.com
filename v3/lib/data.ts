@@ -3,7 +3,7 @@
 export const site = {
   name: "Qetsia Nkulu",
   // Short line under the name. Rewrite in your own words any time.
-  tagline: "Software Engineer | Investor | Music Aficionado",
+  tagline: "Software Engineer | Traveler | Music Aficionado",
   intro:
     "UCLA grad and engineer-product thinker. I bring a strong product mindset to software engineering and build systems that are both functional and built to last.",
   outside: "Outside of tech, I enjoy traveling, taking pictures, and chasing my next musical high.",
@@ -11,6 +11,7 @@ export const site = {
     github: "https://github.com/xqetsia",
     linkedin: "https://www.linkedin.com/in/qetsia/",
     cal: "https://cal.com/qetsia-nkulu-lb6jdq/30min",
+    email: "qetsiankulu@gmail.com",
     resume: "https://drive.google.com/file/d/1p7GNm6jXOp-IzNCJkILEcjVQGFlb2Ice/view?usp=sharing",
   },
 }
@@ -34,14 +35,14 @@ export type Experience = {
 }
 
 export const experiences: Experience[] = [
-  // {
-  //   company: "DoorDash",
-  //   companyUrl: "https://www.doordash.com",
-  //   logoUrl: "/images/doordash.jpeg",
-  //   position: "Software Engineer Intern",
-  //   period: "May 2027 - Aug 2027",
-  //   description: "Incoming Summer 2027.",
-  // },
+  {
+    company: "DoorDash",
+    companyUrl: "https://www.doordash.com",
+    logoUrl: "/images/doordash.jpeg",
+    position: "Software Engineer Intern",
+    period: "May 2027 - Aug 2027",
+    description: "Incoming Summer 2027.",
+  },
   {
     company: "Bloomberg",
     companyUrl: "https://www.bloomberg.com",
@@ -99,20 +100,20 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    title: "OMSCS Radar",
-    description:
-      "Chrome extension that shows community ratings, difficulty, and workload data directly on the OMSCS course catalog.",
-    stack: ["FastAPI", "PostgreSQL", "TypeScript", "Docker"],
-    github: "https://github.com/xqetsia/omscs-radar",
-    demo: "https://chromewebstore.google.com/detail/bgiiadolikpdpnfghgiafjjfnedfhfbe",
-  },
-  {
     title: "DRC Mineral Production API",
     description:
       "REST API serving critical mineral supply chain data for the DRC, built for researchers and ESG analysts.",
     stack: ["FastAPI", "PostgreSQL", "SQLAlchemy", "pytest"],
     github: "https://github.com/xqetsia/drc-minerals-api",
     demo: "https://drc-minerals-api.onrender.com/docs",
+  },
+  {
+    title: "OMSCS Radar",
+    description:
+      "Chrome extension that shows community ratings, difficulty, and workload data directly on the OMSCS course catalog.",
+    stack: ["FastAPI", "PostgreSQL", "TypeScript", "Docker"],
+    github: "https://github.com/xqetsia/omscs-radar",
+    demo: "https://chromewebstore.google.com/detail/bgiiadolikpdpnfghgiafjjfnedfhfbe",
   },
   {
     title: "Gemini Student Build Hackathon",

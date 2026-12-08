@@ -23,7 +23,14 @@ export default function Home() {
               rel="noopener noreferrer"
               className="font-medium underline underline-offset-4 hover:text-accent dark:text-accent dark:hover:text-accent/80"
             >
-              Let&apos;s chat! 
+              Book a chat
+            </a>
+            <span className="mx-2 text-muted">·</span>
+            <a
+              href={`mailto:${site.links.email}`}
+              className="font-medium underline underline-offset-4 hover:text-accent dark:text-accent dark:hover:text-accent/80"
+            >
+              Email me
             </a>
           </p>
         </section>
@@ -31,7 +38,9 @@ export default function Home() {
         <aside className="flex flex-col gap-3">
           <NowPlayingCard />
           <RecentlyAtCard />
+          {/* LeetCode card hidden for now. Uncomment to bring it back.
           <LeetCodeCard />
+          */}
         </aside>
       </div>
 
