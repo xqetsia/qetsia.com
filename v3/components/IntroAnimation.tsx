@@ -2,63 +2,75 @@
 
 import { createContext, useContext, useEffect, useState } from "react"
 import { motion, useReducedMotion } from "framer-motion"
+import Logo from "./logo"
 
-// Tune the sequence here. Header.tsx imports CORNER_SIZE / CORNER_MARGIN so
-// its logo lines up exactly with where the intro logo docks.
-export const CENTER_SIZE = 220 // px, logo height while centered
-export const CORNER_SIZE = 80 // px, logo height at the end of the dock — kept clearly larger than the nav text
-export const CORNER_MARGIN = 28 // px, offset from the top-left corner when docked
-
-const HOLD_MS = 350 // black screen before the logo starts drawing in
-const REVEAL_MS = 1100 // logo "draw in" wipe duration
-const SETTLE_MS = 550 // pause once the logo is fully drawn, centered
-const DOCK_MS = 850 // shrink toward the corner + fade, revealing the page/header
+// Tune the sequence here.
+const CENTER_SIZE = 160 // px, logo size while centered
+const HOLD_MS = 300 // blank screen before the logo draws in
+const REVEAL_MS = 1000 // logo "draw in" wipe
+const SETTLE_MS = 450 // pause once fully drawn
+const DOCK_MS = 800 // shrink into the header logo + fade out the overlay
 
 const STORAGE_KEY = "qn-intro-seen"
+
+// The header logo carries this id. The intro measures it so the
+// animated logo lands exactly on top of it, whatever the screen width.
+export const LOGO_ID = "site-logo"
 
 type Phase = "hold" | "reveal" | "settle" | "dock" | "done"
 
 type IntroState = {
   phase: Phase
-  /** true = intro already shown this session (or reduced motion); header etc. should render instantly */
+  /** true = intro already shown this session (or reduced motion) */
   skip: boolean | null
   dockMs: number
 }
 
 const IntroContext = createContext<IntroState>({ phase: "done", skip: true, dockMs: DOCK_MS })
 
-/** Lets other components (e.g. Header) sync their entrance with the intro's dock phase. */
 export function useIntroState() {
   return useContext(IntroContext)
 }
+
+type Box = { x: number; y: number; size: number }
 
 export default function IntroAnimation({ children }: { children: React.ReactNode }) {
   const prefersReducedMotion = useReducedMotion()
   const [phase, setPhase] = useState<Phase>("hold")
   const [skip, setSkip] = useState<boolean | null>(null)
-  const [viewport, setViewport] = useState({ w: 0, h: 0 })
+  const [center, setCenter] = useState<Box | null>(null)
+  const [target, setTarget] = useState<Box | null>(null)
 
-  // Decide once, on mount, whether to play the intro at all.
+  // Decide once, on mount, whether to play the intro.
   useEffect(() => {
     let seen = false
     try {
       seen = sessionStorage.getItem(STORAGE_KEY) === "1"
     } catch {
-      // sessionStorage unavailable (e.g. privacy mode) — just play it once.
+      // sessionStorage unavailable: play it.
     }
     setSkip(seen || !!prefersReducedMotion)
   }, [prefersReducedMotion])
 
+  // Center of the screen, and the header logo's position (dock target).
   useEffect(() => {
-    const update = () => setViewport({ w: window.innerWidth, h: window.innerHeight })
-    update()
-    window.addEventListener("resize", update)
-    return () => window.removeEventListener("resize", update)
-  }, [])
+    const measure = () => {
+      setCenter({ x: window.innerWidth / 2, y: window.innerHeight / 2, size: CENTER_SIZE })
+      const el = document.getElementById(LOGO_ID)
+      if (el) {
+        const r = el.getBoundingClientRect()
+        setTarget({ x: r.left + r.width / 2, y: r.top + r.height / 2, size: r.height })
+      }
+    }
+    measure()
+    window.addEventListener("resize", measure)
+    return () => window.removeEventListener("resize", measure)
+  }, [skip])
 
   useEffect(() => {
-    if (skip) return
+    if (skip !== false) return
 
+    window.scrollTo(0, 0)
     document.body.style.overflow = "hidden"
 
     const t1 = setTimeout(() => setPhase("reveal"), HOLD_MS)
@@ -75,72 +87,55 @@ export default function IntroAnimation({ children }: { children: React.ReactNode
     }, HOLD_MS + REVEAL_MS + SETTLE_MS + DOCK_MS)
 
     return () => {
-      clearTimeout(t1)
-      clearTimeout(t2)
-      clearTimeout(t3)
-      clearTimeout(t4)
+      ;[t1, t2, t3, t4].forEach(clearTimeout)
       document.body.style.overflow = ""
     }
   }, [skip])
 
-  const centerX = viewport.w / 2
-  const centerY = viewport.h / 2
-  const cornerX = CORNER_MARGIN + CORNER_SIZE / 2
-  const cornerY = CORNER_MARGIN + CORNER_SIZE / 2
-  const scaleTarget = CORNER_SIZE / CENTER_SIZE
   const isDocking = phase === "dock"
   const showOverlay = skip === false && phase !== "done"
+  const dock = target ?? center
 
   return (
     <IntroContext.Provider value={{ phase, skip, dockMs: DOCK_MS }}>
-      {/* Avoid a flash of unstyled content before we've checked sessionStorage. */}
+      {/* Hide content until we know whether to play the intro (avoids a flash). */}
       <div className={skip === null ? "invisible" : undefined}>{children}</div>
 
       {showOverlay && (
         <motion.div
           aria-hidden
-          className="fixed inset-0 z-[100] bg-black pointer-events-none"
+          className="pointer-events-none fixed inset-0 z-[100] bg-bg"
           initial={{ opacity: 1 }}
           animate={{ opacity: isDocking ? 0 : 1 }}
-          transition={{ duration: DOCK_MS / 1000, ease: "easeInOut", delay: isDocking ? 0.15 : 0 }}
+          transition={{ duration: DOCK_MS / 1000, ease: "easeInOut", delay: isDocking ? 0.1 : 0 }}
         />
       )}
 
-      {showOverlay && viewport.w > 0 && (
+      {showOverlay && center && dock && (
         <motion.div
           aria-hidden
-          className="fixed z-[101] pointer-events-none"
+          className="pointer-events-none fixed left-0 top-0 z-[101]"
           style={{
-            top: 0,
-            left: 0,
             width: CENTER_SIZE,
             height: CENTER_SIZE,
             marginLeft: -CENTER_SIZE / 2,
             marginTop: -CENTER_SIZE / 2,
           }}
-          initial={{ x: centerX, y: centerY, scale: 1, opacity: 1 }}
+          initial={{ x: center.x, y: center.y, scale: 1, opacity: 1 }}
           animate={
             isDocking
-              ? { x: cornerX, y: cornerY, scale: scaleTarget, opacity: 0 }
-              : { x: centerX, y: centerY, scale: 1, opacity: 1 }
+              ? { x: dock.x, y: dock.y, scale: dock.size / CENTER_SIZE, opacity: 0 }
+              : { x: center.x, y: center.y, scale: 1, opacity: 1 }
           }
           transition={{ duration: DOCK_MS / 1000, ease: [0.65, 0, 0.35, 1] }}
         >
           <motion.div
-            className="w-full h-full"
+            className="h-full w-full"
             initial={{ clipPath: "inset(0% 100% 0% 0%)" }}
-            animate={{
-              clipPath: phase === "hold" ? "inset(0% 100% 0% 0%)" : "inset(0% 0% 0% 0%)",
-            }}
+            animate={{ clipPath: phase === "hold" ? "inset(0% 100% 0% 0%)" : "inset(0% 0% 0% 0%)" }}
             transition={{ duration: REVEAL_MS / 1000, ease: [0.83, 0, 0.17, 1] }}
           >
-            <img
-              src="/logo/qn-logo-black.svg"
-              alt=""
-              className="w-full h-full object-contain"
-              style={{ filter: "invert(1)" }}
-              draggable={false}
-            />
+            <Logo className="h-full w-full" />
           </motion.div>
         </motion.div>
       )}
