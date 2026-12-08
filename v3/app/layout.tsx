@@ -42,7 +42,14 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" suppressHydrationWarning>
       <body className="min-h-screen bg-bg text-fg">
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false} disableTransitionOnChange>
+        {/* storageKey: renamed so every browser forgets old theme choices once and starts in dark. */}
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="dark"
+          enableSystem={false}
+          storageKey="qn-theme"
+          disableTransitionOnChange
+        >
           <IntroAnimation>
             <div className="mx-auto flex min-h-screen max-w-site flex-col px-6">
               <Header />
