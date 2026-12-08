@@ -5,7 +5,7 @@ export const site = {
   // Short line under the name. Rewrite in your own words any time.
   tagline: "Software Engineer | Traveler | Music Aficionado",
   intro:
-    "UCLA grad and Product-Minded Software Engineer. I bring a strong product mindset to software engineering and build systems that are both functional and built to last.",
+    "UCLA grad and Product-Minded Software Engineer. \n\n I bring a strong product mindset to software engineering and build systems that are both functional and built to last.",
   current: "Currently pursuing a MS in Computer Science at Georgia Tech.",
   outside: "I enjoy traveling, taking pictures, and chasing my next musical high.",
   links: {
@@ -40,7 +40,7 @@ export const experiences: Experience[] = [
     companyUrl: "https://www.doordash.com",
     logoUrl: "/images/doordash.jpeg",
     position: "Software Engineer Intern",
-    period: "December 2026 - Present",
+    period: "Dec 2026 - Present",
     description: "Incoming Summer 2027.",
   },
   {

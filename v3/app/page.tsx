@@ -15,9 +15,9 @@ export default function Home() {
             Hi, I&apos;m Qetsia <span className="whitespace-nowrap">(kets-ee-yuh) 🇨🇩</span>
           </h1>
           <p className="mt-2 text-sm text-muted">{site.tagline}</p>
-          <p className="mt-6 text-[15px] leading-relaxed">{site.intro}</p>
-          <p className="mt-4 text-[15px] leading-relaxed">{site.current}</p>
-          <p className="mt-4 text-[15px] leading-relaxed">{site.outside}</p>
+          <p className="mt-6 whitespace-pre-line text-[15px] leading-relaxed">{site.intro}</p>
+          <p className="mt-4 whitespace-pre-line text-[15px] leading-relaxed">{site.current}</p>
+          <p className="mt-4 whitespace-pre-line text-[15px] leading-relaxed">{site.outside}</p>
           <p className="mt-4 text-[15px]">
             <a
               href={site.links.cal}
