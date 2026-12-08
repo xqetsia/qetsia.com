@@ -23,6 +23,7 @@ export async function getLeetCodeStats(): Promise<LeetCodeStats | null> {
       },
       body: JSON.stringify({ query: QUERY, variables: { username: LEETCODE_USERNAME } }),
       next: { revalidate: 6 * 3600 }, // refresh every 6 hours
+      signal: AbortSignal.timeout(8000), // don't let a slow LeetCode stall the build
     })
     if (!res.ok) return null
     const json = await res.json()
