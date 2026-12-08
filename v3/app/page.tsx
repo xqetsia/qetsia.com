@@ -2,6 +2,7 @@ import { site, experiences, projects } from "@/lib/data"
 import NowPlayingCard from "@/components/now-playing-card"
 import LeetCodeCard from "@/components/leetcode-card"
 import RecentlyAtCard from "@/components/recently-at-card"
+import CopyEmail from "@/components/copy-email"
 
 export const revalidate = 21600 // LeetCode stats refresh every 6 hours
 
@@ -26,12 +27,10 @@ export default function Home() {
               Book a chat
             </a>
             <span className="mx-2 text-muted">·</span>
-            <a
-              href={`mailto:${site.links.email}`}
+            <CopyEmail
+              email={site.links.email}
               className="font-medium underline underline-offset-4 hover:text-accent dark:text-accent dark:hover:text-accent/80"
-            >
-              Email me
-            </a>
+            />
           </p>
         </section>
 
