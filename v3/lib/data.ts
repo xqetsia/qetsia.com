@@ -5,7 +5,7 @@ export const site = {
   // Short line under the name. Rewrite in your own words any time.
   tagline: "Software Engineer | Traveler | Music Aficionado",
   intro:
-    "UCLA grad and engineer with a product mindset. I bring a strong product mindset to software engineering and build systems that are both functional and built to last.",
+    "UCLA grad and engineer-product thinker. I bring a strong product mindset to software engineering and build systems that are both functional and built to last.",
   outside: "Outside of tech, I enjoy traveling, taking pictures, and chasing my next musical high.",
   links: {
     github: "https://github.com/xqetsia",
