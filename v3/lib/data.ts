@@ -5,15 +5,14 @@ export const site = {
   // Short line under the name. Rewrite in your own words any time.
   tagline: "Software Engineer | Traveler | Music Aficionado",
   intro:
-    "UCLA grad and engineer-product thinker. I bring a strong product mindset to software engineering and build systems that are both functional and built to last.",
+    "UCLA grad and Product-Minded Software Engineer. I bring a strong product mindset to software engineering and build systems that are both functional and built to last.",
   current: "Currently pursuing a MS in Computer Science at Georgia Tech.",
-  outside: "Outside of tech, I enjoy traveling, taking pictures, and chasing my next musical high.",
+  outside: "I enjoy traveling, taking pictures, and chasing my next musical high.",
   links: {
     github: "https://github.com/xqetsia",
     linkedin: "https://www.linkedin.com/in/qetsia/",
     cal: "https://cal.com/qetsia-nkulu-lb6jdq/30min",
-    email: "qetsiankulu@gmail.com",
-    resume: "https://drive.google.com/file/d/1p7GNm6jXOp-IzNCJkILEcjVQGFlb2Ice/view?usp=sharing",
+    email: "qetsiankulu@gmail.com"
   },
 }
 
@@ -41,7 +40,7 @@ export const experiences: Experience[] = [
     companyUrl: "https://www.doordash.com",
     logoUrl: "/images/doordash.jpeg",
     position: "Software Engineer Intern",
-    period: "May 2027 - Aug 2027",
+    period: "December 2026 - Present",
     description: "Incoming Summer 2027.",
   },
   {
